@@ -1,0 +1,7 @@
+<Bindings>
+    <Binding name="REELCATCHY_TOGGLE" header="REELCATCHY" category="ADDONS">ReelCatchy_Key("toggle")</Binding>
+    <Binding name="REELCATCHY_LOCATIONS" category="ADDONS">ReelCatchy_Key("locations")</Binding>
+    <Binding name="REELCATCHY_SETTINGS" category="ADDONS">ReelCatchy_Key("settings")</Binding>
+    <Binding name="REELCATCHY_SWITCH" category="ADDONS">ReelCatchy_Key("switch")</Binding>
+    <Binding name="REELCATCHY_FISH" category="ADDONS">ReelCatchy_Fish()</Binding>
+</Bindings>

@@ -1,0 +1,55 @@
+## Interface: 16001
+## Title: Reel Catchy
+## Notes: A fishing assistant: easy casting, lures, catch records, pools and gear sets.
+## Author: allie
+## Version: 2.0.0
+## IconTexture: Interface\AddOns\Catchy\media\Catchy-Minimap
+## SavedVariables: ReelCatchyAccountDB, Catchy_Info
+## SavedVariablesPerCharacter: ReelCatchyCharDB, Catchy_Player, Catchy_Outfits
+## OptionalDeps: Tempus
+
+# The Catchy_* variables belong to the previous version. They are imported once and never
+# written, so the client keeps them unchanged.
+
+Locale.lua
+Core\Init.lua
+Core\Options.lua
+Game\Api.lua
+Game\World.lua
+Game\Skill.lua
+Game\Tackle.lua
+Records\Catches.lua
+Records\CatchMap.lua
+Records\Pools.lua
+Fishing\Channel.lua
+Fishing\Mode.lua
+Fishing\Planner.lua
+Fishing\EasyCast.lua
+Fishing\Macro.lua
+Fishing\Loot.lua
+Fishing\LureStatus.lua
+Records\Stats.lua
+Records\Import.lua
+Gear\Switcher.lua
+Gear\Sets.lua
+Gear\Outfit.lua
+Gear\EquipmentSets.lua
+Gear\Outfitter.lua
+Extras\Companions.lua
+Extras\Contest.lua
+Extras\Quests.lua
+UI\Kit.lua
+UI\Controls.lua
+UI\Window.lua
+UI\CastTimer.lua
+UI\Pages.lua
+UI\Watcher.lua
+UI\Dashboard.lua
+UI\Locations.lua
+UI\MapPins.lua
+UI\CatchMapView.lua
+UI\Journal.lua
+UI\GearPage.lua
+UI\OutfitEditor.lua
+UI\Minimap.lua
+UI\Tempus.lua

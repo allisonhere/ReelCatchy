@@ -1,0 +1,6 @@
+*.tmp
+.vscode/
+
+# Local build material, kept out of the repository
+carried/
+specs/
