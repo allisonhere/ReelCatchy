@@ -1,0 +1,13 @@
+package-as: Catchy
+
+manual-changelog:
+  filename: CHANGELOG.md
+  markup-type: markdown
+
+ignore:
+  - AGENTS.md
+  - QUESTIONS.md
+  - tests
+  - tools
+  - media/Catchy-Minimap-Source.png
+  - media/Catchy-Minimap-Preview.png

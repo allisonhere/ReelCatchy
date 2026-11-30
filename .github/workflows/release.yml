@@ -1,0 +1,42 @@
+name: Release to CurseForge
+
+# Runs when a version tag such as v2.0.1 is pushed.
+# Needs the repository secret CF_API_KEY (a CurseForge API token).
+on:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check release inputs
+        env:
+          CF_API_KEY: ${{ secrets.CF_API_KEY }}
+        run: |
+          read_field() { sed -n "s/^## $1:[[:space:]]*//p" Catchy.toc | tr -d '\r'; }
+          [ -n "$(read_field X-Curse-Project-ID)" ] || { echo "Catchy.toc has no project ID" >&2; exit 1; }
+          version="$(read_field Version)"
+          [ "v$version" = "$GITHUB_REF_NAME" ] || { echo "Tag $GITHUB_REF_NAME does not match version $version" >&2; exit 1; }
+          [ -n "$CF_API_KEY" ] || { echo "Secret CF_API_KEY is not set" >&2; exit 1; }
+
+      - name: Check Lua syntax and run tests
+        run: |
+          set -e
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq lua5.1 >/dev/null
+          find . -name '*.lua' -not -path './.git/*' -print0 | xargs -0 -n1 luac5.1 -p
+          for t in tests/*-test.lua; do lua5.1 "$t"; done
+
+      - name: Package and upload
+        uses: BigWigsMods/packager@v2
+        env:
+          CF_API_KEY: ${{ secrets.CF_API_KEY }}
+          GITHUB_OAUTH: ${{ secrets.GITHUB_TOKEN }}

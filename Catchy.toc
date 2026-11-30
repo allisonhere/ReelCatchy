@@ -3,6 +3,7 @@
 ## Notes: A fishing assistant: easy casting, lures, catch records, pools and gear sets.
 ## Author: allie
 ## Version: 2.0.0
+## X-Curse-Project-ID: 1798963
 ## IconTexture: Interface\AddOns\Catchy\media\Catchy-Minimap
 ## SavedVariables: ReelCatchyAccountDB, Catchy_Info
 ## SavedVariablesPerCharacter: ReelCatchyCharDB, Catchy_Player, Catchy_Outfits
