@@ -5,7 +5,10 @@ local L = ns.L
 
 local Host = {}
 
-local PLUGIN, PREFIX, SECTION = "catchy", "catchy_", "catchy"
+local PLUGIN, PREFIX = "catchy", "catchy_"
+-- Tempus groups profession tools in one "Professions" sidebar section. Older Tempus versions do not have it,
+-- so it is added here when missing; our pages sit after Tempus's own (their orders start at 1).
+local SECTION, SECTION_LABEL, FIRST_ORDER = "professions", "Professions", 10
 local T -- the Tempus table, once registered
 
 function Host:Active()
@@ -96,10 +99,10 @@ local function Register()
 
     local listed = false
     for _, section in ipairs(T.pageSections) do listed = listed or section.key == SECTION end
-    if not listed then table.insert(T.pageSections, { key = SECTION, label = "Catchy" }) end
+    if not listed then table.insert(T.pageSections, { key = SECTION, label = SECTION_LABEL }) end
     T:RegisterPlugin(PLUGIN, { label = "Catchy", desc = L["Show Reel Catchy's pages in this window."] })
     for order, def in ipairs(ns.Window:Pages()) do -- already in section, then page, order
-        T:RegisterPage(SECTION, { key = PREFIX .. def.key, label = def.label, order = order, plugin = PLUGIN,
+        T:RegisterPage(SECTION, { key = PREFIX .. def.key, label = "Catchy: " .. def.label, order = FIRST_ORDER + order, plugin = PLUGIN,
             build = function(hostPage) def.build(Host.Wrap(hostPage)) end })
     end
     if T.Options and T.Options.Select and hooksecurefunc then

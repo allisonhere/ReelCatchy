@@ -46,8 +46,9 @@ assert(ns.Kit.AC[1] == 1 and ns.Kit.AC[2] == 0, "accent followed")
 Tempus.accent[1], Tempus.accent[2] = 0, 1
 accentFns[1]()
 assert(ns.Kit.AC[2] == 1, "accent followed live")
-assert(Tempus.plugin == "catchy" and Tempus.pageSections[2].label == "Catchy")
+assert(Tempus.plugin == "catchy" and Tempus.pageSections[2].key == "professions" and Tempus.pageSections[2].label == "Professions")
 assert(#Tempus.pages == #ns.Window:Pages() and Tempus.pages[1].key == "catchy_locations")
+assert(Tempus.pages[1].section == "professions" and Tempus.pages[1].label:find("^Catchy: ") and Tempus.pages[1].order > 10, "pages sit in Professions, after Tempus's own")
 
 for _, def in ipairs(ns.Window:Pages()) do
     ns.Window:Show(def.key)

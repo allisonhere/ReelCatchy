@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- In Tempus UI, Catchy's pages now sit in Tempus's Professions section (named "Catchy: ..."), next to its leveling planner, instead of a section of their own.
+
 ## 2.0.0
 
 A new build of Reel Catchy.
