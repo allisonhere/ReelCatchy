@@ -11,8 +11,7 @@ A fishing assistant for World of Warcraft, built for WoW Forever (interface 1600
 - Session statistics, a dashboard, a journal with a catch map, and four cast timers.
 - Gear sets with a paperdoll editor, and a single-outfit editor with a 3D preview; game
   equipment sets and Outfitter also work.
-- Pages hosted in Tempus UI when it is installed, following its accent colour.
-- One-time import of the previous version's records, statistics and settings.
+- Pages hosted in Tempus UI when it is installed, following its accent color.
 - A fishing macro with a key binding, a contest helper and quest-fish alerts.
 
 ## Commands

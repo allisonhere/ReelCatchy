@@ -103,7 +103,7 @@ local function Highlights(page)
     local card = Card(page.canvas, 82, L["Highlights"])
     local quarter = (WIDTH - 24) / 4
     local values = {}
-    for i, caption in ipairs({ L["Top catch"], L["Favourite water"], L["Today"], L["Recent form"] }) do
+    for i, caption in ipairs({ L["Top catch"], L["Favorite water"], L["Today"], L["Recent form"] }) do
         values[i] = Figure(card, 12 + (i - 1) * quarter, -34, 13, caption, quarter - 8)
     end
     function card:Refresh()

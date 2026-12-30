@@ -125,6 +125,9 @@ local ANCHORS = { above = { "BOTTOM", 0, 26 }, below = { "TOP", 0, -26 }, left =
 
 local displays, active, driver = {}, nil, nil
 
+-- On-screen scale per style; the segmented bar matches its Settings preview card.
+local LIVE_SCALE = { segments = 0.5 }
+
 local function Update()
     if not active or not ns.Channel.endsAt then return end
     local now = GetTime()
@@ -134,8 +137,10 @@ local function Update()
     local scale = UIParent:GetEffectiveScale()
     local x, y = GetCursorPosition()
     local anchor = ANCHORS[ns.Get("TimerPosition")] or ANCHORS.below
+    local own = active:GetScale()
     active:ClearAllPoints()
-    active:SetPoint(anchor[1], UIParent, "BOTTOMLEFT", x / scale + anchor[2], y / scale + anchor[3])
+    active:SetPoint(anchor[1], UIParent, "BOTTOMLEFT", (x / scale + anchor[2]) / own,
+        (y / scale + anchor[3]) / own)
 end
 
 function CastTimer:Hide()
@@ -153,6 +158,7 @@ function CastTimer:Show()
         displays[style]:SetFrameStrata("TOOLTIP")
     end
     active = displays[style]
+    active:SetScale(LIVE_SCALE[style] or 1)
     active:SetAlpha(ns.Get("TimerOpacity") / 100)
     if not driver then
         driver = CreateFrame("Frame")
